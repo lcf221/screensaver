@@ -1,6 +1,8 @@
 # Local, Software — macOS Screensaver
 
-A native macOS [screensaver](screensaver.html) that shows an animated gradient with **Local, Software** set in ABC Diatype Mono across the top. The visuals live in an HTML/CSS file; a small native bundle (`.saver`) hosts it inside a `WKWebView` so macOS treats it as a real screensaver.
+**[screensaver](https://raw.githack.com/lcf221/screensaver/main/screensaver.html)** — live preview in your browser (full screen works best). For an official `github.io` link, enable GitHub Pages — see [Previewing in a browser](#previewing-in-a-browser).
+
+A native macOS screensaver that shows an animated gradient with **Local, Software** set in ABC Diatype Mono across the top. The visuals live in an HTML/CSS file; a small native bundle (`.saver`) hosts it inside a `WKWebView` so macOS treats it as a real screensaver.
 
 ## What's in this repo
 
@@ -85,11 +87,20 @@ Then toggle to a different screensaver and back to **Local, Software** (or log o
 
 ## Previewing in a browser
 
-You can open [screensaver.html](screensaver.html) directly in a web browser to iterate on the design without rebuilding:
+**Live from GitHub (no clone):**  
+[screensaver.html on raw.githack.com](https://raw.githack.com/lcf221/screensaver/main/screensaver.html) — loads the same markup plus `assets/` (CSS & fonts) from the `main` branch.
+
+**After [enabling GitHub Pages](https://docs.github.com/en/pages/quickstart)** for this repo (e.g. “Deploy from branch” → `main`, root `/`), use:
+
+`https://lcf221.github.io/screensaver/screensaver.html`
+
+**Locally**, open the file in a web browser to iterate without rebuilding:
 
 ```bash
 open screensaver.html
 ```
+
+You can also open [screensaver.html](screensaver.html) in the repo to view or edit the source on GitHub.
 
 Press **F** (or use the browser's full-screen) for a proper fullscreen preview. The HTML and the screensaver use the exact same file, so anything that looks right in the browser will look right in the screensaver.
 
