@@ -1,6 +1,6 @@
 # Local, Software — macOS Screensaver
 
-A native macOS screensaver that shows an animated gradient with **Local, Software** set in ABC Diatype Mono across the top. The visuals live in an HTML/CSS file; a small native bundle (`.saver`) hosts it inside a `WKWebView` so macOS treats it as a real screensaver.
+A native macOS [screensaver](screensaver.html) that shows an animated gradient with **Local, Software** set in ABC Diatype Mono across the top. The visuals live in an HTML/CSS file; a small native bundle (`.saver`) hosts it inside a `WKWebView` so macOS treats it as a real screensaver.
 
 ## What's in this repo
 
@@ -75,7 +75,7 @@ To preview immediately: hover the thumbnail in the Screen Saver pane and click *
 
 ## Updating
 
-When you change `screensaver.html` or `assets/styles/screensaver.css`, rebuild and reinstall:
+When you change [screensaver.html](screensaver.html) or `assets/styles/screensaver.css`, rebuild and reinstall:
 
 ```bash
 ./macos/build.sh install
@@ -85,7 +85,7 @@ Then toggle to a different screensaver and back to **Local, Software** (or log o
 
 ## Previewing in a browser
 
-You can open `screensaver.html` directly in a web browser to iterate on the design without rebuilding:
+You can open [screensaver.html](screensaver.html) directly in a web browser to iterate on the design without rebuilding:
 
 ```bash
 open screensaver.html
@@ -118,7 +118,7 @@ Rebuild once — you may be running an older bundle. Also confirm the `.saver` c
 ls "$HOME/Library/Screen Savers/LocalSoftware.saver/Contents/Resources"
 ```
 
-You should see `screensaver.html` and an `assets/` directory.
+You should see [screensaver.html](screensaver.html) and an `assets/` directory.
 
 **`xcrun: error: invalid active developer path`**
 Command Line Tools aren't installed. Run `xcode-select --install`.

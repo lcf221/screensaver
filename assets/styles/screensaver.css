@@ -24,14 +24,15 @@
 }
 
 /*
- * Index3-style: 2×3 grid, six tiles orbit CCW around the rim (flipUpDown on
- * inner, then slide). Colors match the current gradient screensaver palettes.
+ * Index3-style: 2×3 grid, six tiles orbit CCW. Center pair (up/down) flips on
+ * .tile__inner; side wings are four triangles (two per side) filling the
+ * bowtie gaps; same orbit, no rotateX.
  */
 
 :root {
   --step: 21s;
   --ease-move: cubic-bezier(0.45, 0.02, 0.23, 1);
-  --flip-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --flip-ease: cubic-bezier(0.42, 0, 0.58, 1);
   --backdrop-wash: linear-gradient(
     138deg,
     #6b3d8a 0%,
@@ -99,7 +100,8 @@ body {
 .track {
   position: absolute;
   inset: 0;
-  perspective: 1400px;
+  perspective: 2800px;
+  perspective-origin: 50% 50%;
   transform-style: preserve-3d;
 }
 
@@ -183,6 +185,7 @@ body {
   width: 100%;
   height: 100%;
   position: relative;
+  z-index: 1;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   animation: tile-flip-6 var(--step) var(--flip-ease) infinite;
@@ -207,46 +210,46 @@ body {
   animation-delay: calc(var(--step) * -0.833333333);
 }
 
-/* flipUpDown: rotateX toggles each leg before the slide */
+/* flipUpDown: inner stays slightly in front of wings in 3D while rotating */
 @keyframes tile-flip-6 {
   0% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   2.5% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   16.666667% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   19.166667% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   33.333333% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   35.833333% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   50% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   52.5% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   66.666667% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   69.166667% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   83.333333% {
-    transform: rotateX(180deg);
+    transform: rotateX(180deg) translateZ(10px);
   }
   85.833333% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
   100% {
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) translateZ(10px);
   }
 }
 
@@ -277,6 +280,58 @@ body {
     var(--c4) 36%,
     color-mix(in srgb, var(--c4) 65%, var(--c2) 35%) 72%,
     color-mix(in srgb, var(--c3) 50%, white 22%) 100%
+  );
+}
+
+/*
+ * Four side triangles (two per side): upper/lower wedge matching the bowtie
+ * seam. Outside .tile__inner — orbit only, no flip.
+ */
+.tri--wing-lu,
+.tri--wing-ll,
+.tri--wing-ru,
+.tri--wing-rl {
+  z-index: 0;
+  transform: translateZ(-18px);
+}
+
+.tri--wing-lu {
+  clip-path: polygon(0 0, 50% 0, 25% 50%);
+  -webkit-clip-path: polygon(0 0, 50% 0, 25% 50%);
+  background: linear-gradient(
+    155deg,
+    var(--c1) 0%,
+    color-mix(in srgb, var(--c2) 70%, var(--c3) 30%) 100%
+  );
+}
+
+.tri--wing-ll {
+  clip-path: polygon(0 0, 0 100%, 25% 50%);
+  -webkit-clip-path: polygon(0 0, 0 100%, 25% 50%);
+  background: linear-gradient(
+    205deg,
+    var(--c3) 0%,
+    color-mix(in srgb, var(--c4) 65%, var(--c2) 35%) 100%
+  );
+}
+
+.tri--wing-ru {
+  clip-path: polygon(100% 0, 50% 0, 75% 50%);
+  -webkit-clip-path: polygon(100% 0, 50% 0, 75% 50%);
+  background: linear-gradient(
+    205deg,
+    var(--c2) 0%,
+    color-mix(in srgb, var(--c1) 45%, var(--c4) 55%) 100%
+  );
+}
+
+.tri--wing-rl {
+  clip-path: polygon(100% 100%, 100% 0, 75% 50%);
+  -webkit-clip-path: polygon(100% 100%, 100% 0, 75% 50%);
+  background: linear-gradient(
+    155deg,
+    var(--c4) 0%,
+    color-mix(in srgb, var(--c3) 55%, white 18%) 100%
   );
 }
 
